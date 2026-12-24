@@ -69,19 +69,19 @@ Once opened in Microsoft Excel with macros enabled, a dedicated **`Ferrite`** ta
 
 ## Workflow Guide
 
-### 1. Import CHIRP CSV
+### 1. Export CHIRP CSV (from Source)
 
-1. Click **`Ferrite` → `Import CHIRP`**.
-2. Select your `.csv` file exported from CHIRP.
-3. Choose an import mode:
-   - **Yes (Overwrite)**: Clears `Channels` from row 4 onward and sets `A{row}` formula to `=V{row}`.
-   - **No (Merge / Append)**: Updates existing rows matched by `CALLSIGN` (`V`) while preserving any custom channel names in column `A`.
+1. Open your repeater directory or source tool (for example, **BG Repeaters Admin**), apply any region/mode filters you need, and click **EXPORT CHIRP CSV**.
+2. Save the downloaded `.csv` file locally and open/verify it in **CHIRP** if needed (confirming `Location`, `Name`, `Frequency`, `Duplex`, `Offset`, `Tone`, `rToneFreq`, `cToneFreq`, `Mode`, and `Comment` columns).
+3. Once your source `.csv` is ready, switch to Excel → **Ferrite** tab → **Import CHIRP** to load it into the `Channels` sheet:
+   - **Yes (Overwrite):** Clears `Channels` from row 4 onward, writes `CALLSIGN` to `V` and `COMMENTS` to `W`, and sets `A{row}` to `=V{row}`.
+   - **No (Merge / Append):** Matches existing rows by `CALLSIGN` (`V`) to update them in place while preserving custom or formula-linked names in `A`; new entries are appended.
 
-| Input (CHIRP CSV) | Output (`Channels` Sheet) |
+| Source Export (BG Repeaters Admin) | CHIRP CSV View |
 | :---: | :---: |
-| ![CHIRP CSV Input](images/04-import-input.png) | ![Imported Channels Output](images/05-import-output.png) |
+| ![BG Repeaters Export CHIRP CSV](images/04-import-input.png) | ![CHIRP CSV Channels](images/05-import-output.png) |
 
-*Figure 4: Importing a CHIRP CSV file populates `V` (`CALLSIGN`), `W` (`COMMENTS`), and keeps `A` (`NAME`) editable or linked.*
+*Figure 4: Exporting a CHIRP-compatible CSV from the source directory and reviewing the resulting channels before importing into the `Channels` sheet.*
 
 ---
 
